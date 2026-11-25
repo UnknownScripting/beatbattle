@@ -2,9 +2,72 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Home Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Counterpoint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chrome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
-<body>
-    <h1>Welcome Back User!</h1>
+<body class="home-page">
+
+    {% include '_chrome.html' %}
+
+    <!-- intro: three voices weaving across the whole screen behind the title -->
+    <main class="intro">
+        <svg class="voices" viewBox="0 0 1200 400" preserveAspectRatio="none"
+             aria-hidden="true" focusable="false">
+            <g class="voice voice-red">
+                <path d="M0 190 q100 -70 200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0"/>
+            </g>
+            <g class="voice voice-gold">
+                <path d="M0 210 q75 -50 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0"/>
+            </g>
+            <g class="voice voice-blue">
+                <path d="M0 200 q125 -95 250 0 t250 0 t250 0 t250 0 t250 0 t250 0 t250 0 t250 0"/>
+            </g>
+        </svg>
+
+        <!-- claw marks: blue on the left, red mirrored on the right -->
+        <svg class="scratches scratches-left" viewBox="0 0 190 310" aria-hidden="true" focusable="false">
+                <path d="M20 30 Q86 150 108 270 Q60 158 20 30 Z"/>
+                <path d="M54 12 Q122 140 144 292 Q95 148 54 12 Z"/>
+                <path d="M88 42 Q150 150 168 262 Q128 158 88 42 Z"/>
+        </svg>
+        <svg class="scratches scratches-right" viewBox="0 0 190 310" aria-hidden="true" focusable="false">
+                <path d="M20 30 Q86 150 108 270 Q60 158 20 30 Z"/>
+                <path d="M54 12 Q122 140 144 292 Q95 148 54 12 Z"/>
+                <path d="M88 42 Q150 150 168 262 Q128 158 88 42 Z"/>
+        </svg>
+
+        <div class="intro-in">
+            <p class="eyebrow">
+                <span class="dot dot-red"></span><span class="dot dot-gold"></span><span class="dot dot-blue"></span>
+                A music game
+            </p>
+            <h1 class="title"><span class="title-clef" aria-hidden="true">&#119070;</span>Counterpoint</h1>
+            <p class="tagline">Team up, compose, and perform on the stage!</p>
+
+            <a class="start-now" href="{{ url_for('login') }}">
+                Start Now!
+                <span class="start-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- three short steps, one per theme colour -->
+    <section class="steps">
+        <div class="step step-red">
+            <h2>Pick</h2>
+            <p>Pick any genre, scenario, or anything you want to compose music to.</p>
+        </div>
+        <div class="step step-gold">
+            <h2>Play</h2>
+            <p>Team up and take on other players.</p>
+        </div>
+        <div class="step step-blue">
+            <h2>Perform</h2>
+            <p>Perform with instruments in front of a live audience, or vote as an audience member.</p>
+        </div>
+    </section>
+
 </body>
 </html>

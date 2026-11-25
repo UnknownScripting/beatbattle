@@ -2,9 +2,196 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Waiting Room</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Counterpoint — Lobby</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chrome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='lobby.css') }}">
 </head>
-<body>
-    <h1>Rooms:</h1>
+<body class="lobby-page" data-username="{{ username }}" data-game-url="{{ url_for('game_room') }}">
+
+    {% include '_chrome.html' %}
+
+    <main class="lobby-wrap">
+
+        <!-- ===== lobby: list of rooms, like a server list ===== -->
+        <section id="lobby-view">
+            <div class="lobby-head">
+                <div>
+                    <h1 class="lobby-title">Lobby</h1>
+                    <p class="sub">Join a room or start your own.</p>
+                </div>
+                <button class="btn btn-gold" id="open-create" type="button">
+                    <span aria-hidden="true">+</span> Start game
+                </button>
+            </div>
+
+            <div class="lobby-body">
+                <div class="lobby-list">
+                    <div class="toolbar">
+                        <div class="chips" role="group" aria-label="Filter by time signature">
+                            <button class="chip is-on" data-filter="all" type="button">All</button>
+                            <button class="chip" data-filter="3/4" type="button">3/4</button>
+                            <button class="chip" data-filter="4/4" type="button">4/4</button>
+                            <button class="chip" data-filter="Free style" type="button">Free style</button>
+                        </div>
+                        <input class="search" id="search" type="search" placeholder="Search rooms" aria-label="Search rooms">
+                        <button class="icon-btn" id="refresh" type="button" title="Refresh list" aria-label="Refresh list">&#8635;</button>
+                    </div>
+
+                    <div class="panel">
+                        <div class="list-head row">
+                            <span>Room</span>
+                            <span>Rules</span>
+                            <span>Players</span>
+                            <span>Status</span>
+                            <span></span>
+                        </div>
+                        <ul class="room-list" id="room-list"></ul>
+                        <p class="empty hidden" id="empty">No rooms match. Try another filter, or start your own.</p>
+                    </div>
+                    <p class="footnote"><span id="room-count">0</span> rooms shown &middot; example rooms only, nothing here is live yet</p>
+                </div>
+
+                <!-- side tab: more about the room you clicked, with its own join button -->
+                <aside class="panel detail" id="detail" aria-live="polite">
+                    <div class="panel-head">Room details</div>
+
+                    <div class="detail-empty" id="detail-empty">
+                        <span class="detail-empty-clef" aria-hidden="true">&#119070;</span>
+                        <p>Click a room to see more about it.</p>
+                    </div>
+
+                    <div class="detail-body hidden" id="detail-body">
+                        <h2 class="detail-title" id="d-title"></h2>
+                        <p class="detail-host" id="d-host"></p>
+                        <span class="state" id="d-state"></span>
+
+                        <p class="detail-desc" id="d-desc"></p>
+
+                        <dl class="facts">
+                            <div><dt>Genre</dt><dd id="d-genre"></dd></div>
+                            <div><dt>Time signature</dt><dd id="d-sig"></dd></div>
+                            <div><dt>Teams</dt><dd id="d-teams"></dd></div>
+                            <div><dt>Players</dt><dd id="d-count"></dd></div>
+                        </dl>
+
+                        <div class="detail-teams">
+                            <div class="mini-team mini-blue">
+                                <p class="mini-head"><span class="team-dot"></span>Blue</p>
+                                <ul id="d-blue"></ul>
+                            </div>
+                            <div class="mini-team mini-red">
+                                <p class="mini-head"><span class="team-dot"></span>Red</p>
+                                <ul id="d-red"></ul>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-gold detail-join" id="d-join" type="button">Join room &rarr;</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ===== waiting room: who's in, ready up, host starts ===== -->
+        <section id="room-view" class="hidden">
+            <button class="back" id="leave" type="button">&larr; Leave room</button>
+
+            <div class="room-head">
+                <h1 id="room-title"></h1>
+                <p class="room-desc hidden" id="room-desc"></p>
+                <div class="badges">
+                    <span class="badge badge-genre" id="room-genre"></span>
+                    <span class="badge badge-gold" id="room-sig"></span>
+                    <span class="badge" id="room-size"></span>
+                    <span class="badge" id="room-host"></span>
+                </div>
+            </div>
+
+            <div class="teams">
+                <div class="panel team team-blue">
+                    <div class="panel-head"><span class="team-dot"></span>Blue team</div>
+                    <ul class="slots" id="team-blue"></ul>
+                </div>
+                <div class="versus" aria-hidden="true">VS</div>
+                <div class="panel team team-red">
+                    <div class="panel-head"><span class="team-dot"></span>Red team</div>
+                    <ul class="slots" id="team-red"></ul>
+                </div>
+            </div>
+
+            <div class="room-actions">
+                <p class="status" id="room-status" aria-live="polite"></p>
+                <div class="action-btns">
+                    <button class="btn-plain hidden" id="fill-btn" type="button">+ Fill empty slots</button>
+                    <button class="btn btn-white" id="ready-btn" type="button">Ready</button>
+                    <button class="btn btn-gold hidden" id="start-btn" type="button" disabled>Start game &rarr;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== pop-up: make a game room ===== -->
+    <dialog class="create" id="create-dialog" aria-labelledby="create-title">
+        <form id="create-form" method="dialog">
+            <div class="panel-head" id="create-title">Create a game room</div>
+            <div class="create-body">
+                <label class="field-label" for="room-name">Room title</label>
+                <input class="field" id="room-name" type="text" maxlength="40" placeholder="e.g. Sunday waltz club" required>
+
+                <label class="field-label" for="room-genre-input">Genre <span class="optional" id="genre-count">0/10</span></label>
+                <input class="field" id="room-genre-input" type="text" maxlength="10" list="genre-list"
+                       placeholder="e.g. Romantic" required>
+                <datalist id="genre-list">
+                    <option value="Classical"><option value="Baroque"><option value="Romantic">
+                    <option value="Opera"><option value="Jazz"><option value="Soundtrack">
+                    <option value="Folk"><option value="Lo-fi"><option value="Pop"><option value="Mixed">
+                </datalist>
+
+                <label class="field-label" for="room-desc-input">Description <span class="optional">(optional)</span></label>
+                <textarea class="field field-area" id="room-desc-input" maxlength="200" rows="3"
+                          placeholder="What's the theme? e.g. Slow ballroom waltzes, strings only."></textarea>
+
+                <p class="field-label">Time signature</p>
+                <!-- stacked like a real time signature: beats on top, note value below -->
+                <div class="sig-row">
+                    <div class="timesig" id="timesig" role="group" aria-label="Time signature">
+                        <div class="ts-line">
+                            <button class="ts-step" type="button" data-part="top" data-dir="-1" aria-label="Fewer beats">&minus;</button>
+                            <span class="ts-num" id="ts-top" aria-live="polite">4</span>
+                            <button class="ts-step" type="button" data-part="top" data-dir="1" aria-label="More beats">+</button>
+                        </div>
+                        <div class="ts-line">
+                            <button class="ts-step" type="button" data-part="bottom" data-dir="-1" aria-label="Longer note value">&minus;</button>
+                            <span class="ts-num" id="ts-bottom" aria-live="polite">4</span>
+                            <button class="ts-step" type="button" data-part="bottom" data-dir="1" aria-label="Shorter note value">+</button>
+                        </div>
+                    </div>
+                    <div class="sig-side">
+                        <label class="free-toggle">
+                            <input type="checkbox" id="free-style">
+                            <span>Free style</span>
+                        </label>
+                        <p class="hint" id="sig-hint">4 beats in a bar, each one a quarter note.</p>
+                    </div>
+                </div>
+                <input type="hidden" name="sig" id="sig-value" value="4/4">
+
+                <p class="field-label">Players</p>
+                <div class="seg" role="radiogroup" aria-label="Players">
+                    <label><input type="radio" name="size" value="2"><span>2</span></label>
+                    <label><input type="radio" name="size" value="4" checked><span>4</span></label>
+                    <label><input type="radio" name="size" value="6"><span>6</span></label>
+                    <label><input type="radio" name="size" value="8"><span>8</span></label>
+                </div>
+                <p class="hint">Split evenly into a blue team and a red team.</p>
+            </div>
+            <div class="create-foot">
+                <button class="btn-plain" id="cancel-create" type="button">Cancel</button>
+                <button class="btn btn-gold" type="submit">Create room</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="{{ url_for('static', filename='lobby.js') }}"></script>
 </body>
 </html>

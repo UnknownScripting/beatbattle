@@ -1,0 +1,284 @@
+/* ===== Counterpoint - intro / home ===== */
+/* Same palette and type as the rest of the site. Where the main page is a
+   banner and a stage, this one is a full-screen hero: three voices (red, gold,
+   blue) weave across the page behind a big title, like lines of counterpoint. */
+
+:root {
+  --body:    #1b2838;
+  --deep:    #141f2c;
+  --surface: #1e2f42;
+  --line:    #2b4157;
+
+  --ink:   #d6e0ea;
+  --ink-2: #93a3b4;
+  --ink-3: #6f8193;
+
+  --yellow: #e8c33a;
+  --blue:   #3576e4;
+  --red:    #d9403a;
+}
+
+* { box-sizing: border-box; }
+
+body.home-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--body);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+/* ----- hero ----- */
+
+.intro {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 16px;
+  background: var(--body);
+}
+
+/* ----- the three weaving voices ----- */
+
+.voices {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.voice path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-opacity: .32;
+  vector-effect: non-scaling-stroke;
+}
+
+.voice-red  path { stroke: var(--red); }
+.voice-gold path { stroke: var(--yellow); }
+.voice-blue path { stroke: var(--blue); }
+
+/* each voice drifts left by exactly one wavelength, so the loop is seamless;
+   different speeds keep them crossing in new places */
+.voice-red  { animation: drift-red  14s linear infinite; }
+.voice-gold { animation: drift-gold 11s linear infinite; }
+.voice-blue { animation: drift-blue 19s linear infinite; }
+
+@keyframes drift-red  { to { transform: translateX(-400px); } }
+@keyframes drift-gold { to { transform: translateX(-300px); } }
+@keyframes drift-blue { to { transform: translateX(-500px); } }
+
+/* ----- claw marks on either side ----- */
+/* Three tapered cartoon slashes, like a wolf's claws: blue on the left, the
+   same marks flipped and red on the right, so the sides face off. Bright
+   colour with a soft glow, kept small so they don't take over. */
+
+.scratches {
+  position: absolute;
+  top: 50%;
+  width: clamp(80px, 10vw, 140px);
+  height: auto;
+  pointer-events: none;
+}
+
+.scratches-left {
+  left: 4vw;
+  transform: translateY(-50%) rotate(-8deg);
+  filter: drop-shadow(0 0 5px rgba(77, 140, 255, .7))
+          drop-shadow(0 0 14px rgba(77, 140, 255, .35));
+}
+.scratches-left path { fill: #4d8cff; }
+
+.scratches-right {
+  right: 4vw;
+  transform: translateY(-50%) scaleX(-1) rotate(-8deg);
+  filter: drop-shadow(0 0 5px rgba(255, 74, 66, .7))
+          drop-shadow(0 0 14px rgba(255, 74, 66, .35));
+}
+.scratches-right path { fill: #ff4a42; }
+
+/* ----- title block ----- */
+
+.intro-in {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  text-align: center;
+  animation: rise .8s ease-out both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+}
+
+.dot-red  { background: var(--red); }
+.dot-gold { background: var(--yellow); }
+.dot-blue { background: var(--blue); margin-right: 6px; }
+
+.title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(44px, 9vw, 84px);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.05;
+  color: var(--ink);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+}
+
+.title-clef {
+  font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Music", serif;
+  font-size: 1.15em;
+  line-height: 0;
+  color: var(--yellow);
+  transform: translateY(.06em);
+}
+
+/* a white hand-drawn label, the same make as the Start Now! button
+   but tilted the other way, so it reads clearly over the moving lines */
+.tagline {
+  display: table;
+  margin: 22px auto 28px;
+  max-width: 440px;
+  padding: 9px 22px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #16202c;
+  background: #f4f7fa;
+  border: 2px solid #16202c;
+  border-radius: 225px 16px 255px 18px / 18px 255px 16px 225px;
+  box-shadow: 4px 5px 0 #16202c;
+  transform: rotate(1deg);
+}
+
+/* ----- Start Now! ----- */
+/* Looks hand-made rather than machine-perfect: uneven, hand-drawn corners,
+   a dark inked outline, a flat offset shadow like a cut-out sticker, and a
+   slight tilt that straightens up when you point at it. No glow. */
+
+.start-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 42px 17px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #16202c;
+  text-decoration: none;
+  background: var(--yellow);
+  border: 2px solid #16202c;
+  border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+  box-shadow: 5px 6px 0 #16202c;
+  transform: rotate(-1.5deg);
+  transition: transform .15s ease, box-shadow .1s ease, background .15s;
+}
+
+.start-now:hover,
+.start-now:focus-visible {
+  background: #f0cf52;
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 6px 7px 0 #16202c;
+}
+
+.start-now:focus-visible {
+  outline: 2px dashed var(--yellow);
+  outline-offset: 6px;
+}
+
+/* pressed into the page */
+.start-now:active {
+  transform: rotate(0deg) translate(4px, 5px);
+  box-shadow: 1px 1px 0 #16202c;
+}
+
+.start-arrow {
+  font-size: 22px;
+  transition: transform .2s ease;
+}
+
+.start-now:hover .start-arrow,
+.start-now:focus-visible .start-arrow { transform: translateX(4px); }
+
+/* ----- steps strip ----- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--deep);
+  border-top: 1px solid #000;
+}
+
+.step {
+  padding: 22px 24px 26px;
+  border-top: 3px solid;
+}
+
+.step + .step { border-left: 1px solid var(--line); }
+
+.step-red  { border-top-color: var(--red); }
+.step-gold { border-top-color: var(--yellow); }
+.step-blue { border-top-color: var(--blue); }
+
+.step h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.step-red  h2 { color: #e8726d; }
+.step-gold h2 { color: var(--yellow); }
+.step-blue h2 { color: #6f9cf0; }
+
+.step p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* ----- narrow ----- */
+
+@media (max-width: 620px) {
+  .intro { min-height: 460px; padding: 48px 16px; }
+  .tagline { font-size: 14px; }
+  .scratches { width: 52px; opacity: .6; }
+  .scratches-left { left: 6px; }
+  .scratches-right { right: 6px; }
+  .start-now { padding: 16px 36px; font-size: 21px; }
+  .steps { grid-template-columns: 1fr; }
+  .step + .step { border-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice, .intro-in { animation: none; }
+  .start-now, .start-arrow { transition: none; }
+}

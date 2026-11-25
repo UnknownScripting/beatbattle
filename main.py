@@ -23,7 +23,9 @@ def settings():
 
 @app.route('/waiting')
 def waiting():
-    return render_template('waiting_room.html')
+    # Placeholder until login is wired up - swap in the logged-in user's name.
+    username = 'Username'
+    return render_template('waiting_room.html', username=username)
 
 @app.route('/game_room')
 def game_room():
