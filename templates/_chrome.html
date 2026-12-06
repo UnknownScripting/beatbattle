@@ -9,6 +9,7 @@
                 <a href="{{ url_for('waiting') }}">Play</a>
                 {% if not hide_profile_link %}<a href="{{ url_for('profile') }}">Profile</a>{% endif %}
                 <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}">Sign Up</a>
             </nav>
             {% if player %}<span class="chrome-me">@{{ player.handle }}</span>{% endif %}
             <a class="chrome-gear" href="{{ url_for('settings') }}" aria-label="Settings" title="Settings">&#9881;&#xFE0E;</a>

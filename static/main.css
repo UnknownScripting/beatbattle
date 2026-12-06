@@ -90,7 +90,9 @@ body.main-page {
   color: #f4f7fa;
   font-size: 16px;
   font-weight: 700;
-  outline: 3px solid var(--surface);
+  border: 2px solid #16202c;
+  border-radius: 14px 4px 12px 5px / 5px 12px 4px 14px;
+  box-shadow: 2px 3px 0 #16202c;
 }
 
 .gear {
@@ -164,6 +166,8 @@ body.main-page {
 }
 
 /* ----- the big button ----- */
+/* Same hand-drawn sticker as Start Now! on the home page: uneven corners,
+   dark inked outline, flat offset shadow, slight tilt that straightens. */
 
 .start {
   position: relative;
@@ -177,20 +181,29 @@ body.main-page {
   color: #16202c;
   text-decoration: none;
   background: var(--yellow);
-  border: 3px solid var(--body);
-  outline: 2px solid var(--yellow);
-  border-radius: 3px;
-  box-shadow: 0 6px 0 #9c8220;
-  transition: transform .08s, box-shadow .08s, background .15s;
+  border: 2px solid #16202c;
+  border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+  box-shadow: 5px 6px 0 #16202c;
+  transform: rotate(-1.5deg);
+  transition: transform .15s ease, box-shadow .1s ease, background .15s;
 }
 
 .start:hover,
-.start:focus-visible { background: #f0cf52; }
+.start:focus-visible {
+  background: #f0cf52;
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 6px 7px 0 #16202c;
+}
 
-/* pressed-down feel */
+.start:focus-visible {
+  outline: 2px dashed var(--yellow);
+  outline-offset: 6px;
+}
+
+/* pressed into the page */
 .start:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 #9c8220;
+  transform: rotate(0deg) translate(4px, 5px);
+  box-shadow: 1px 1px 0 #16202c;
 }
 
 .start-play { font-size: 20px; }

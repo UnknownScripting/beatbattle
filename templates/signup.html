@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Counterpoint — Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chrome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body class="login-page signup-page">
+
+    {% include '_chrome.html' %}
+
+    <main class="auth">
+        <!-- the same three weaving voices as the home page -->
+        <svg class="voices" viewBox="0 0 1200 400" preserveAspectRatio="none"
+             aria-hidden="true" focusable="false">
+            <g class="voice voice-red">
+                <path d="M0 190 q100 -70 200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0"/>
+            </g>
+            <g class="voice voice-gold">
+                <path d="M0 210 q75 -50 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0"/>
+            </g>
+            <g class="voice voice-blue">
+                <path d="M0 200 q125 -95 250 0 t250 0 t250 0 t250 0 t250 0 t250 0 t250 0 t250 0"/>
+            </g>
+        </svg>
+
+        <div class="auth-in">
+            <p class="eyebrow">
+                <span class="dot dot-red"></span><span class="dot dot-gold"></span><span class="dot dot-blue"></span>
+                Join
+            </p>
+            <h1 class="title"><span class="title-clef" aria-hidden="true">&#119070;</span>Counterpoint</h1>
+
+            <form class="card" id="signup-box" onsubmit="return false">
+                <div class="card-head">Sign Up</div>
+                <div class="card-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="card-body">
+                    <label class="field-label" for="signup-userid-input">Username <span class="optional">(20 characters max)</span></label>
+                    <input class="field" id="signup-userid-input" type="text" placeholder="Enter a username">
+
+                    <label class="field-label" for="signup-password-input">Password</label>
+                    <input class="field" id="signup-password-input" type="password" placeholder="Enter your password">
+
+                    <button class="btn btn-gold" id="signup-button" type="submit">Sign Up &rarr;</button>
+                </div>
+                <div class="card-foot">
+                    Have an account? <a class="link" href="{{ url_for('login') }}">Log In</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

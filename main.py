@@ -7,6 +7,10 @@ app = Flask(__name__) #Creates one empty web application
 def login():
     return render_template('login.html')
 
+@app.route('/signup')
+def signup():
+    return render_template('signup.html')
+
 @app.route('/')
 def main_page():
     # Placeholder until login is wired up - swap in the logged-in user's name.

@@ -1,6 +1,7 @@
-/* ===== Counterpoint - login ===== */
-/* Same visual language as the profile: slate ground, panel with a header
-   strip, square corners, small plain type, gold as the single accent. */
+/* ===== Counterpoint - log in / sign up ===== */
+/* Same look as the home page and lobby: flat slate ground with the three
+   weaving voices behind, the big clef title, a panel card with an inked
+   outline, and the hand-drawn "sticker" button. */
 
 :root {
   --body:       #1b2838;
@@ -8,21 +9,15 @@
   --panel-head: #26394f;
   --field:      #16222f;
   --line:       #2b4157;
-  --edge:       #16222f;
+  --inkline:    #16202c;
 
   --ink:   #d6e0ea;
   --ink-2: #93a3b4;
   --ink-3: #6f8193;
 
-  /* the three theme colours, purer than before */
   --yellow: #e8c33a;
   --blue:   #3576e4;
   --red:    #d9403a;
-
-  /* page bands: each hue darkened on its own axis, edges hard */
-  --band-red:  #3d1620;
-  --band-gold: #3a3116;
-  --band-blue: #182a4e;
 }
 
 * { box-sizing: border-box; }
@@ -30,220 +25,287 @@
 body.login-page {
   margin: 0;
   min-height: 100vh;
-  padding: 56px 16px 40px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 26px;
-  background-color: var(--body);
-  background-image:
-    /* faint staff lines, so the bands have some grain */
-    repeating-linear-gradient(0deg,
-      rgba(255, 255, 255, .022) 0 1px, transparent 1px 46px),
-    linear-gradient(90deg,
-      var(--band-red)  0 40%,
-      var(--band-gold) 40% 60%,
-      var(--band-blue) 60% 100%);
+  background: var(--body);
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 13px;
   line-height: 1.45;
+  overflow-x: hidden;
 }
 
-/* ----- top bar, pinned so the centred form below is unaffected ----- */
+/* ----- stage ----- */
 
-.chrome {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 2;
-}
-
-/* ----- title ----- */
-
-.login-title {
-  text-align: center;
+.auth {
   position: relative;
-  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 48px 16px 60px;
 }
 
-.login-title .brand-name {
-  margin: 0;
-  font-size: clamp(34px, 6.5vw, 54px);
-  font-weight: 400;
-  letter-spacing: -.01em;
-  line-height: 1.1;
-  color: var(--ink);
-}
+/* ----- the three weaving voices (same as home) ----- */
 
-/* ----- clefs ----- */
-/* Glyphs come from Apple Symbols, which ships with macOS. */
-
-.clef {
-  position: fixed;
-  font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Music", serif;
-  line-height: 1;
+.voices {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  user-select: none;
-  z-index: 0;
 }
 
-.clef-treble {
-  top: 50%;
-  left: 2vw;
-  transform: translateY(-50%);
-  font-size: clamp(280px, 68vh, 700px);
-  color: rgba(147, 163, 180, .075);
+.voice path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-opacity: .32;
+  vector-effect: non-scaling-stroke;
 }
 
-.clef-bass {
-  top: 50%;
-  right: 2vw;
-  transform: translateY(-50%);
-  font-size: clamp(280px, 68vh, 700px);
-  color: rgba(147, 163, 180, .075);
-}
+.voice-red  path { stroke: var(--red); }
+.voice-gold path { stroke: var(--yellow); }
+.voice-blue path { stroke: var(--blue); }
 
-.clef-tenor {
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(170px, 34vh, 340px);
-  color: rgba(232, 195, 58, .07);
-}
+.voice-red  { animation: drift-red  14s linear infinite; }
+.voice-gold { animation: drift-gold 11s linear infinite; }
+.voice-blue { animation: drift-blue 19s linear infinite; }
 
-/* ----- the card, built like a profile panel ----- */
+@keyframes drift-red  { to { transform: translateX(-400px); } }
+@keyframes drift-gold { to { transform: translateX(-300px); } }
+@keyframes drift-blue { to { transform: translateX(-500px); } }
 
-.info-box {
+/* ----- title + card ----- */
+
+.auth-in {
   position: relative;
   z-index: 1;
-  width: 332px;
-  max-width: 100%;
-  padding: 0 18px 18px;
-  background: var(--panel);
-  border: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  width: 100%;
+  animation: rise .8s ease-out both;
 }
 
-/* header strip, bled out to the card edges */
-.log-sign-text {
-  margin: 0 -18px 16px;
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(38px, 7vw, 60px);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.05;
+  color: var(--ink);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+}
+
+.title-clef {
+  font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Music", serif;
+  font-size: 1.15em;
+  line-height: 0;
+  color: var(--yellow);
+  transform: translateY(.06em);
+}
+
+/* panel card, built like the lobby's "Create a game room" pop-up */
+.card {
+  width: min(340px, 100%);
+  margin: 0;
+  background: var(--panel);
+  border: 2px solid var(--inkline);
+  box-shadow: 6px 7px 0 var(--inkline);
+}
+
+.card-head {
   padding: 8px 13px;
   background: var(--panel-head);
-  border-bottom: 1px solid var(--edge);
-}
-
-.log-sign-text h1 {
-  margin: 0;
+  border-bottom: 1px solid var(--field);
   font-size: 13px;
-  font-weight: 400;
   color: var(--ink);
 }
 
-.info-box h2 {
-  margin: 13px 0 5px;
+.card-body { padding: 4px 18px 20px; }
+
+.field-label {
+  display: block;
+  margin: 14px 0 6px;
   font-size: 12px;
-  font-weight: 400;
   color: var(--ink-3);
 }
 
-.info-box input {
+.field {
   width: 100%;
   padding: 9px 11px;
   font: inherit;
-  font-size: 13px;
   color: var(--ink);
   background: var(--field);
   border: 1px solid var(--line);
   border-radius: 2px;
 }
 
-.info-box input::placeholder { color: #5f7183; }
+.field::placeholder { color: #5f7183; }
+.field:focus { outline: none; border-color: var(--yellow); }
 
-.info-box input:focus {
-  outline: none;
-  border-color: var(--yellow);
-}
+/* ----- hand-drawn button (same make as the lobby / Start Now!) ----- */
 
-/* ----- primary action ----- */
-
-.log-sign-btn { margin-top: 18px; }
-
-.log-sign-btn button {
-  width: 100%;
-  padding: 10px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: #16202c;
-  background: var(--yellow);
-  border: 0;
-  border-radius: 2px;
-  cursor: pointer;
-  display: inline-flex;
+.btn {
+  display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.log-sign-btn button:hover { background: #f0cf52; }
-
-/* arrow slides in from the left on hover or keyboard focus */
-.log-sign-btn button::before {
-  content: "\2192";
+  gap: 8px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 10px 24px 11px;
+  font: inherit;
   font-size: 15px;
-  line-height: 1;
-  opacity: 0;
-  margin-right: -15px;
-  transform: translateX(-6px);
-  transition: opacity .28s ease, margin-right .28s ease, transform .28s ease;
+  font-weight: 700;
+  color: var(--inkline);
+  border: 2px solid var(--inkline);
+  border-radius: 255px 14px 225px 12px / 12px 225px 14px 255px;
+  box-shadow: 4px 5px 0 var(--inkline);
+  cursor: pointer;
+  transform: rotate(-1deg);
+  transition: transform .15s ease, box-shadow .1s ease, background .15s;
 }
 
-.log-sign-btn button:hover::before,
-.log-sign-btn button:focus-visible::before {
-  opacity: 1;
-  margin-right: 8px;
-  transform: translateX(0);
+.btn:hover,
+.btn:focus-visible {
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 5px 6px 0 var(--inkline);
 }
+
+.btn:focus-visible {
+  outline: 2px dashed var(--yellow);
+  outline-offset: 4px;
+}
+
+.btn:active {
+  transform: rotate(0deg) translate(3px, 4px);
+  box-shadow: 1px 1px 0 var(--inkline);
+}
+
+.btn-gold { background: var(--yellow); }
+.btn-gold:hover { background: #f0cf52; }
 
 /* ----- switch between log in and sign up ----- */
 
-.switch-text {
-  margin-top: 14px;
+.card-foot {
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--line);
   text-align: center;
   font-size: 12px;
   color: var(--ink-3);
 }
 
-.link-btn {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 12px;
+.link {
   font-weight: 700;
   color: var(--yellow);
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.link-btn:hover { text-decoration: underline; }
+.link:hover { text-decoration: underline; }
 
-/* ----- form messages ----- */
-
-.msg {
-  margin-top: 13px;
-  padding: 8px 10px;
-  border-radius: 2px;
-  font-size: 12px;
-}
-
-.msg.ok  { background: #1b3327; color: #8fd0a6; }
-.msg.bad { background: #3a2022; color: #e8a09a; }
-
-.hidden { display: none; }
-
-@media (max-width: 860px) {
-  .clef-treble, .clef-bass { font-size: 42vh; }
+@media (max-width: 620px) {
+  .auth { min-height: 460px; padding: 36px 16px 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .log-sign-btn button::before { transition: none; }
+  .voice, .auth-in { animation: none; }
+  .btn { transition: none; }
 }
+
+/* ===== sign up only: same parts, dressed up a little grander ===== */
+/* Bigger title with a warm glow, the home page's three-dot eyebrow, brighter
+   voices, a wider card with a red/gold/blue stripe under its head, and a
+   larger heading and button. Nothing here touches the login page. */
+
+.signup-page .voice path { stroke-width: 3.5; stroke-opacity: .42; }
+
+.signup-page .auth-in { gap: 0; }
+
+.eyebrow {
+  margin: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.dot { width: 8px; height: 8px; display: inline-block; }
+.dot-red  { background: var(--red); }
+.dot-gold { background: var(--yellow); }
+.dot-blue { background: var(--blue); margin-right: 6px; }
+
+.signup-page .title {
+  margin-bottom: 34px;
+  font-size: clamp(46px, 9vw, 80px);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45),
+               0 0 42px rgba(232, 195, 58, .16);
+}
+
+.signup-page .title-clef {
+  text-shadow: 0 0 18px rgba(232, 195, 58, .45);
+}
+
+.signup-page .card {
+  width: min(400px, 100%);
+  border-width: 3px;
+  box-shadow: 9px 10px 0 var(--inkline);
+}
+
+.signup-page .card-head {
+  padding: 14px 20px 13px;
+  border-bottom: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.card-stripe { display: flex; height: 4px; }
+.card-stripe span { flex: 1; }
+.card-stripe span:nth-child(1) { background: var(--red); }
+.card-stripe span:nth-child(2) { background: var(--yellow); }
+.card-stripe span:nth-child(3) { background: var(--blue); }
+
+.signup-page .card-body { padding: 8px 24px 26px; }
+
+.signup-page .field-label { margin-top: 16px; font-size: 13px; }
+
+.signup-page .field { padding: 11px 13px; font-size: 14px; }
+
+.signup-page .btn {
+  margin-top: 28px;
+  padding: 13px 24px 14px;
+  font-size: 18px;
+  border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+  box-shadow: 5px 6px 0 var(--inkline);
+  transform: rotate(-1.5deg);
+}
+
+.signup-page .btn:hover,
+.signup-page .btn:focus-visible {
+  transform: rotate(0deg) translate(-1px, -1px);
+  box-shadow: 6px 7px 0 var(--inkline);
+}
+
+.signup-page .btn:active {
+  transform: rotate(0deg) translate(4px, 5px);
+  box-shadow: 1px 1px 0 var(--inkline);
+}
+
+.signup-page .card-foot { padding: 14px 24px 16px; font-size: 13px; }
+
+.optional { color: #4f677f; font-size: 12px; }

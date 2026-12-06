@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Counterpoint — Log In</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='chrome.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
@@ -10,35 +11,39 @@
 
     {% include '_chrome.html' %}
 
-    <div class="clef clef-treble" aria-hidden="true">𝄞</div>
-    <div class="clef clef-bass"   aria-hidden="true">𝄢</div>
-    <div class="clef clef-tenor"  aria-hidden="true">𝄡</div>
+    <main class="auth">
+        <!-- the same three weaving voices as the home page -->
+        <svg class="voices" viewBox="0 0 1200 400" preserveAspectRatio="none"
+             aria-hidden="true" focusable="false">
+            <g class="voice voice-red">
+                <path d="M0 190 q100 -70 200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0"/>
+            </g>
+            <g class="voice voice-gold">
+                <path d="M0 210 q75 -50 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0"/>
+            </g>
+            <g class="voice voice-blue">
+                <path d="M0 200 q125 -95 250 0 t250 0 t250 0 t250 0 t250 0 t250 0 t250 0 t250 0"/>
+            </g>
+        </svg>
 
-    <header class="login-title">
-        <h1 class="brand-name">Counterpoint</h1>
-    </header>
+        <div class="auth-in">
+            <h1 class="title"><span class="title-clef" aria-hidden="true">&#119070;</span>Counterpoint</h1>
 
-    <main id="auth-screen">
-        <div class="info-box" id="login-box">
-            <div class="log-sign-text"><h1>Log In</h1></div>
-            <h2>Username</h2>
-            <input id="login-userid-input" type="text" placeholder="Enter your username">
-            <h2>Password</h2>
-            <input id="login-password-input" type="password" placeholder="Enter your password">
-            <div class="log-sign-btn"><button id="login-button">Log In</button></div>
-            <div class="switch-text">No account? <button class="link-btn" id="signup-show-button">Sign Up</button></div>
-        </div>
+            <form class="card" id="login-box" onsubmit="return false">
+                <div class="card-head">Log In</div>
+                <div class="card-body">
+                    <label class="field-label" for="login-userid-input">Username</label>
+                    <input class="field" id="login-userid-input" type="text" placeholder="Enter your username">
 
-        <div class="info-box hidden" id="signup-box">
-            <div class="log-sign-text"><h1>Sign Up</h1></div>
-            <h2>Username</h2>
-            <input id="signup-userid-input" type="text" placeholder="Choose a username">
-            <h2>Email</h2>
-            <input id="signup-email-input" type="email" placeholder="Enter your email">
-            <h2>Password</h2>
-            <input id="signup-password-input" type="password" placeholder="Choose a password">
-            <div class="log-sign-btn"><button id="signup-button">Sign Up</button></div>
-            <div class="switch-text">Already have an account? <button class="link-btn" id="login-show-button">Log In</button></div>
+                    <label class="field-label" for="login-password-input">Password</label>
+                    <input class="field" id="login-password-input" type="password" placeholder="Enter your password">
+
+                    <button class="btn btn-gold" id="login-button" type="submit">Log In &rarr;</button>
+                </div>
+                <div class="card-foot">
+                    No account? <a class="link" href="{{ url_for('signup') }}">Sign Up</a>
+                </div>
+            </form>
         </div>
     </main>
 </body>
