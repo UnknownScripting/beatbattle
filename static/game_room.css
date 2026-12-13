@@ -1,0 +1,405 @@
+/* ===== Counterpoint - game room (/game_room) ===== */
+/* Builds on lobby.css for the panels, badges, team slots and buttons. */
+
+/* the whole room fits in the window: no page scroll */
+body.game-page { min-height: 0; height: 100vh; overflow: hidden; }
+
+.game-wrap {
+  display: flex;
+  flex-direction: column;
+  width: min(1240px, 100%);
+  height: calc(100vh - 47px); /* minus the top nav bar */
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+}
+
+/* ----- header ----- */
+
+.leave-btn {
+  align-self: flex-start;
+  margin-bottom: 10px;
+  text-decoration: none;
+}
+
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #ff6a63; }
+
+.game-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.game-head h1 { font-size: 28px; }
+.game-head .badges { margin-top: 6px; }
+
+.badge-team { color: var(--blue); font-weight: 700; }
+
+.badge-viewers { display: inline-flex; align-items: center; gap: 5px; }
+
+.eye {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.clock { text-align: right; }
+.clock-label { display: block; font-size: 12px; color: var(--ink-3); }
+.timer { font-size: 26px; font-weight: 700; }
+
+/* ----- layout: teams | work | chat ----- */
+
+.game-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 240px;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+.side .slots { padding: 2px 0; }
+.side .slot { min-height: 38px; padding: 5px 11px; }
+.side .avatar { width: 26px; height: 26px; font-size: 13px; }
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ----- sabotages ----- */
+
+.sabotage { border-top: 3px solid var(--red); }
+.sabotage .panel-head { color: var(--red); background: #3a2630; }
+
+.sabotage-list { list-style: none; margin: 0; padding: 10px 12px; }
+.sabotage-list li + li { margin-top: 10px; }
+
+.sabotage-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #a8302b;
+  border: 1px solid #000;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.sabotage-btn:hover { background: var(--red); }
+.sabotage-btn:disabled { opacity: .4; cursor: default; }
+
+.sabotage-desc { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+
+/* ----- prompt ----- */
+
+.prompt {
+  padding: 8px 14px;
+  background: var(--deep);
+  border-left: 3px solid var(--yellow);
+}
+
+.prompt-label { font-size: 12px; font-weight: 700; color: var(--yellow); }
+.prompt p { margin: 3px 0 0; font-size: 14px; }
+
+/* ----- blank area for score buttons ----- */
+
+.score-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+}
+
+.tool-group { display: flex; align-items: center; gap: 4px; }
+
+.tool-label { margin-right: 4px; font-size: 12px; color: var(--ink-3); }
+
+.tool-btn {
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.tool-btn:hover { color: var(--ink); border-color: #3a5570; }
+
+/* the selected one - add/remove this class from your code */
+.tool-btn.is-on {
+  color: var(--inkline);
+  background: var(--yellow);
+  border-color: var(--yellow);
+  font-weight: 700;
+}
+
+/* dynamics are written in bold italic serif, like on a real score */
+.tool-btn.dyn {
+  min-width: 32px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ----- score (white so the black notation reads) ----- */
+
+.paper { padding: 4px 8px; background: #f4f7fa; overflow-x: auto; }
+#score svg { display: block; }
+
+/* ----- note buttons ----- */
+
+.note-btns { display: grid; gap: 8px; padding: 10px 14px; }
+.note-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.note-btns button {
+  min-width: 40px;
+  padding: 6px 10px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.note-btns button:hover {
+  color: var(--inkline);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+/* ----- submit ----- */
+
+.submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* ----- team chat ----- */
+
+.chat { display: flex; flex-direction: column; min-height: 0; }
+
+.chat-log {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.chat-note { font-size: 12px; font-style: italic; color: var(--ink-3); }
+
+.chat-form { padding: 10px; border-top: 1px solid var(--line); }
+
+/* ===== stage view: live performance + vote ===== */
+/* Which view shows is set by the "on-stage" class on <body>. */
+
+body:not(.on-stage) #stage-view { display: none; }
+body.on-stage #compose-view,
+body.on-stage .game-head { display: none; }
+
+/* on stage the room uses the whole window width */
+body.on-stage .game-wrap { width: 100%; }
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--inkline);
+  /* dim hall with one soft light from above */
+  background:
+    radial-gradient(ellipse 60% 70% at 40% 0%, rgba(255, 236, 190, .08), transparent 70%),
+    #111a25;
+}
+
+/* top bar */
+
+.stage-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: #a8302b;
+  border-radius: 2px;
+}
+
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+
+.now { font-size: 15px; }
+
+.stage-meta { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.stage-timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the stage */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 0;
+  padding: 24px 24px 0;
+}
+
+.screen { width: min(760px, 100%); }
+
+.screen-paper { position: relative; }
+#stage-score svg { display: block; max-width: 100%; height: auto; }
+
+/* move this with your code as the music plays */
+.playhead {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 20%;
+  width: 2px;
+  background: var(--yellow);
+}
+
+/* performers stand on a lit floor at the bottom of the scene */
+.performers {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  width: 100%;
+  margin: 0;
+  padding: 28px 0 22px;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse 50% 90% at 50% 100%, rgba(255, 236, 190, .10), transparent 70%);
+}
+
+.performer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.performer .avatar { width: 48px; height: 48px; font-size: 20px; }
+.performer.team-blue .avatar { background: #3576e4; }
+.performer.team-red  .avatar { background: #d9403a; }
+
+.performer-name { font-size: 13px; font-weight: 700; }
+.performer-inst { font-size: 12px; color: var(--ink-3); }
+
+/* audience chat, along the right edge of the stage */
+
+.stage-chat {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: rgba(20, 31, 44, .7);
+  border-left: 1px solid var(--line);
+}
+
+/* vote strip, along the bottom */
+
+.stage-vote {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.vote-blue { background: var(--blue); color: #fff; }
+.vote-red  { background: var(--red);  color: #fff; }
+
+.vote-mid { flex: 1 1 auto; }
+
+.vote-bar {
+  display: flex;
+  height: 12px;
+  background: var(--field);
+  border: 1px solid var(--inkline);
+}
+
+.vote-fill-blue { background: var(--blue); }
+.vote-fill-red  { background: var(--red); }
+
+.vote-counts {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/* ===== TEMPORARY view switch - delete with its button ===== */
+
+.dev-switch {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 10;
+  padding: 10px 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--inkline);
+  background: var(--yellow);
+  border: 1px solid var(--inkline);
+  border-right: 0;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+
+/* ----- narrow screens ----- */
+
+/* too small to fit: fall back to a normal scrolling page */
+@media (max-width: 1100px), (max-height: 720px) {
+  body.game-page { height: auto; overflow: auto; }
+  .game-wrap { height: auto; }
+}
+
+@media (max-width: 1100px) {
+  .game-body { grid-template-columns: 200px minmax(0, 1fr); }
+  .chat { grid-column: 1 / -1; height: 260px; }
+}
+
+@media (max-width: 1100px) {
+  .stage { grid-template-columns: 1fr; }
+  .stage-chat { grid-column: 1; grid-row: auto; height: 220px; }
+}
+
+@media (max-width: 760px) {
+  .game-body { grid-template-columns: 1fr; }
+}

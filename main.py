@@ -33,7 +33,16 @@ def waiting():
 
 @app.route('/game_room')
 def game_room():
-    return render_template('game_room.html')
+    # Placeholders until rooms are stored server-side - fill from the room record.
+    room = {
+        'title': 'Game room',
+        'genre': '\u2014',
+        'sig': '4/4',
+        'prompt': 'Compose a short melody for your team\'s theme.',
+        'minutes': 5,
+    }
+    username = 'Username'
+    return render_template('game_room.html', room=room, username=username)
 
 @app.route('/stage')
 def stage():

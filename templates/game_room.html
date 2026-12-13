@@ -2,51 +2,276 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Game Room</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Counterpoint — Game Room</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='chrome.css') }}">
-    <style>
-        body { margin: 0; }
-        .room { padding: 8px; }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='lobby.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='game_room.css') }}">
 </head>
-<body>
+<body class="lobby-page game-page">
+
     {% include '_chrome.html' %}
-    <main class="room">
-    <h1>Game:</h1>
-    <div id="score">
 
-    </div>
-    <button onclick = "addNote('c/4')">C</button>
-    <button onclick = "addNote('d/4')">D</button>
-    <button onclick = "addNote('e/4')">E</button>
-    <button onclick = "addNote('f/4')">F</button>
-    <button onclick = "addNote('g/4')">G</button>
-    <button onclick = "addNote('a/4')">A</button>
-    <button onclick = "addNote('b/4')">B</button>
-    <br><br>
-    <button onclick = "addNote('c#/4')">C#</button>
-    <button onclick = "addNote('d#/4')">D#</button>
-    <button onclick = "addNote('f#/4')">F#</button>
-    <button onclick = "addNote('g#/4')">G#</button>
-    <button onclick = "addNote('a#/4')">A#</button>
+    <main class="game-wrap">
 
+        <a class="btn btn-red btn-sm leave-btn" id="leave-btn" href="{{ url_for('waiting') }}">Leave game</a>
 
+        <!-- ===== header: room info + timer ===== -->
+        <div class="game-head">
+            <div>
+                <h1 id="room-title">{{ room.title }}</h1>
+                <div class="badges">
+                    <span class="badge badge-genre">Genre: <span id="room-genre">{{ room.genre }}</span></span>
+                    <span class="badge badge-gold">Time: <span id="room-sig">{{ room.sig }}</span></span>
+                    <span class="badge badge-team">Blue team</span>
+                    <span class="badge badge-viewers" title="People watching">
+                        <svg class="eye" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span id="viewer-count">0</span>
+                    </span>
+                </div>
+            </div>
+            <div class="clock">
+                <span class="clock-label">Time left</span>
+                <span class="timer" id="timer">5:00</span>
+            </div>
+        </div>
+
+        <!-- ================= COMPOSE VIEW ================= -->
+        <div class="game-body" id="compose-view">
+
+            <!-- ===== left: teams ===== -->
+            <aside class="side">
+                <div class="panel team team-blue">
+                    <div class="panel-head"><span class="team-dot"></span>Your team</div>
+                    <ul class="slots" id="team-blue">
+                        <li class="slot">
+                            <span class="avatar">{{ username[0] }}</span>
+                            <span class="who">
+                                <span class="who-name">{{ username }}<span class="tag tag-you">You</span></span>
+                            </span>
+                        </li>
+                        <li class="slot is-empty">
+                            <span class="avatar"></span>
+                            <span class="who"><span class="who-name">Empty</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel team team-red">
+                    <div class="panel-head"><span class="team-dot"></span>Opponents</div>
+                    <ul class="slots" id="team-red">
+                        <li class="slot is-empty">
+                            <span class="avatar"></span>
+                            <span class="who"><span class="who-name">Empty</span></span>
+                        </li>
+                        <li class="slot is-empty">
+                            <span class="avatar"></span>
+                            <span class="who"><span class="who-name">Empty</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel sabotage">
+                    <div class="panel-head">Sabotages</div>
+                    <ul class="sabotage-list">
+                        <li>
+                            <button class="sabotage-btn" id="sabotage-depitch" type="button">Depitch</button>
+                            <span class="sabotage-desc">Make one of the opponents' notes out of pitch.</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- ===== middle: prompt, score, notes ===== -->
+            <section class="work">
+                <div class="prompt">
+                    <span class="prompt-label">Prompt</span>
+                    <p id="room-prompt">{{ room.prompt }}</p>
+                </div>
+
+                <!-- score tools: not wired up yet -->
+                <div class="score-tools" id="score-tools">
+                    <div class="tool-group">
+                        <span class="tool-label">Duration</span>
+                        <button class="tool-btn" type="button" data-duration="w">Whole</button>
+                        <button class="tool-btn" type="button" data-duration="h">Half</button>
+                        <button class="tool-btn" type="button" data-duration="q">Quarter</button>
+                        <button class="tool-btn" type="button" data-duration="8">Eighth</button>
+                        <button class="tool-btn" type="button" data-duration="16">16th</button>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-label">Lines</span>
+                        <button class="tool-btn" type="button" id="slur-btn">Slur</button>
+                        <button class="tool-btn" type="button" id="tie-btn">Tie</button>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-label">Volume</span>
+                        <button class="tool-btn dyn" type="button" data-dynamic="p">p</button>
+                        <button class="tool-btn dyn" type="button" data-dynamic="mp">mp</button>
+                        <button class="tool-btn dyn" type="button" data-dynamic="mf">mf</button>
+                        <button class="tool-btn dyn" type="button" data-dynamic="f">f</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">Score</div>
+                    <div class="paper">
+                        <div id="score"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">Notes</div>
+                    <div class="note-btns">
+                        <div class="note-row">
+                            <button onclick="addNote('c/4')">C</button>
+                            <button onclick="addNote('d/4')">D</button>
+                            <button onclick="addNote('e/4')">E</button>
+                            <button onclick="addNote('f/4')">F</button>
+                            <button onclick="addNote('g/4')">G</button>
+                            <button onclick="addNote('a/4')">A</button>
+                            <button onclick="addNote('b/4')">B</button>
+                        </div>
+                        <div class="note-row">
+                            <button onclick="addNote('c#/4')">C#</button>
+                            <button onclick="addNote('d#/4')">D#</button>
+                            <button onclick="addNote('f#/4')">F#</button>
+                            <button onclick="addNote('g#/4')">G#</button>
+                            <button onclick="addNote('a#/4')">A#</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-row">
+                    <button class="btn btn-gold" id="submit-btn" type="button">Submit to stage &rarr;</button>
+                </div>
+            </section>
+
+            <!-- ===== right: team chat ===== -->
+            <aside class="panel chat">
+                <div class="panel-head">Team chat</div>
+                <ul class="chat-log" id="chat-log">
+                    <li class="chat-note">Only your team can see this.</li>
+                </ul>
+                <div class="chat-form">
+                    <input class="field" id="chat-input" type="text" placeholder="Message your team">
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- ================= STAGE VIEW (live performance + vote) ================= -->
+        <div class="stage" id="stage-view">
+
+            <!-- top bar -->
+            <div class="stage-top">
+                <span class="live"><span class="live-dot"></span>LIVE</span>
+                <span class="now">Now performing: <b class="blue" id="now-performing">Blue team</b></span>
+                <span class="stage-meta">
+                    <span class="badge badge-viewers" title="People watching">
+                        <svg class="eye" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span id="stage-viewer-count">0</span>
+                    </span>
+                    <span class="stage-timer" id="stage-timer">0:00</span>
+                </span>
+            </div>
+
+            <!-- the stage itself -->
+            <div class="scene">
+                <!-- the score being played, with a playhead -->
+                <div class="screen">
+                    <div class="screen-paper">
+                        <div id="stage-score"></div>
+                        <div class="playhead" id="playhead"></div>
+                    </div>
+                </div>
+
+                <!-- performers standing on the stage -->
+                <ul class="performers" id="performers">
+                    <li class="performer team-blue">
+                        <span class="avatar">{{ username[0] }}</span>
+                        <span class="performer-name">{{ username }}</span>
+                        <span class="performer-inst">Piano</span>
+                    </li>
+                    <li class="performer team-blue">
+                        <span class="avatar">?</span>
+                        <span class="performer-name">Teammate</span>
+                        <span class="performer-inst">Violin</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- audience chat -->
+            <aside class="stage-chat">
+                <ul class="chat-log" id="audience-log">
+                    <li class="chat-note">Audience chat</li>
+                </ul>
+                <div class="chat-form">
+                    <input class="field" id="audience-input" type="text" placeholder="Say something">
+                </div>
+            </aside>
+
+            <!-- audience vote -->
+            <div class="stage-vote">
+                <button class="btn btn-sm vote-blue" id="vote-blue" type="button">Vote Blue</button>
+                <div class="vote-mid">
+                    <div class="vote-bar">
+                        <div class="vote-fill-blue" id="vote-fill-blue" style="width: 50%"></div>
+                        <div class="vote-fill-red" id="vote-fill-red" style="width: 50%"></div>
+                    </div>
+                    <div class="vote-counts">
+                        <span class="blue"><span id="vote-count-blue">0</span> votes</span>
+                        <span class="red"><span id="vote-count-red">0</span> votes</span>
+                    </div>
+                </div>
+                <button class="btn btn-sm vote-red" id="vote-red" type="button">Vote Red</button>
+            </div>
+
+        </div>
     </main>
+
+    <!-- TEMPORARY: switch between compose and stage views while building. Delete when done. -->
+    <button class="dev-switch" id="dev-switch" type="button">Stage view</button>
+    <script>
+        document.getElementById('dev-switch').addEventListener('click', function () {
+            const onStage = document.body.classList.toggle('on-stage');
+            this.textContent = onStage ? 'Compose view' : 'Stage view';
+        });
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
     <script>
         const notes = [];
         function drawScore() {
-            const {Renderer, Stave, StaveNote, Voice, Formatter} = Vex.Flow;
+            const {Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector} = Vex.Flow;
             const output = document.getElementById('score');
             output.innerHTML = '' //ensuring we have nothing int he div score
             const renderer = new Renderer(output, Renderer.Backends.SVG);
-            renderer.resize(570, 175); //w, h
+            renderer.resize(660, 185); //w, h
             const context = renderer.getContext();
 
-            const stave = new Stave(15, 35, 535) //hor starting point, vert starting point, width of staff
+            const stave = new Stave(110, 0, 535) //your part: hor starting point, vert starting point, width of staff
             stave.addClef('treble').addTimeSignature('4/4');
             stave.setContext(context).draw();
+
+            const mateStave = new Stave(110, 85, 535) //teammate's part, underneath yours
+            mateStave.addClef('treble').addTimeSignature('4/4');
+            mateStave.setContext(context).draw();
+
+            //bracket + barlines joining the two parts, like an orchestral score
+            for (const type of ['bracket', 'singleLeft', 'singleRight']) {
+                new StaveConnector(stave, mateStave).setType(type).setContext(context).draw();
+            }
+
+            //part names on the left: yours in blue, your teammate's in grey
+            drawPartLabel(context, stave, 'You', 'Piano', '#3576e4');
+            drawPartLabel(context, mateStave, 'Teammate', 'Violin', '#6f8193');
 
             //takes eveyr note stored in the ntes list and converts it into a vexflow note
             const staveNotes = notes.map(key => new StaveNote({keys: [key], duration: 'q'}));
@@ -61,11 +286,36 @@
             new Formatter().joinVoices([voice]).format([voice], 390);
             voice.draw(context, stave); //update the screen
         }
+        function drawPartLabel(context, stave, name, instrument, colour) {
+            const y = stave.getYForLine(2);
+            context.save();
+            context.setFillStyle(colour);
+            context.setFont('Arial', 13, 'bold');
+            context.fillText(name, 4, y - 3);
+            context.setFont('Arial', 11, 'normal');
+            context.fillText(instrument, 4, y + 13);
+            context.restore();
+        }
         function addNote(key){
             notes.push(key); //add given key into the list (notes)
             drawScore();
         }
         drawScore();
+    </script>
+
+    <!-- stage: an empty staff, drawn in light ink so it sits on the dark stage -->
+    <script>
+        (function () {
+            const {Renderer, Stave} = Vex.Flow;
+            const renderer = new Renderer(document.getElementById('stage-score'), Renderer.Backends.SVG);
+            renderer.resize(740, 150);
+            const context = renderer.getContext();
+            context.setFillStyle('#d6e0ea');
+            context.setStrokeStyle('#d6e0ea');
+            const stave = new Stave(10, 25, 720);
+            stave.addClef('treble').addTimeSignature('4/4');
+            stave.setContext(context).draw();
+        })();
     </script>
 </body>
 </html>
