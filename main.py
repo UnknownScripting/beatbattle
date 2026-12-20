@@ -1,7 +1,15 @@
 import math
-from flask import Flask, render_template
+import random
+from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__) #Creates one empty web application
+
+#Data:
+rooms = {}
+next_room_id = 1 #next room_id of a room someone will make
+stats = {} #stats for player
+NOTES = ['c/4','d/4']
+WHITE_NOTES = NOTES[:7]
 
 @app.route('/login')
 def login():
@@ -110,6 +118,52 @@ def profile():
         matches=[],
     )
 
+@app.route('/api/rooms')
+def list_rooms(): #sending the list of rooms to the client
+    return jsonify((list(rooms.values())))
+
+@app.route('/api/rooms/<int:room_id>')
+def get_room(room_id):
+    room = rooms.get(room_id)
+
+    if room is None: #if the room is running
+        return jsonify({'error':'No such room'})
+
+    return jsonify(room) #only runs if if statement doesnt run, because return statements go throguh if statements
+#and to teh functions
+
+#methods: GET: sending fro server to user
+#POST: when user request for the server to process something from the user
+
+@app.route('/api/rooms', methods=['POST'])
+def create_room():
+    global next_room_id
+    data = request.get_json() or {} #for creating room
+
+    host = data.get('host', '').strip()
+    if not host:
+        return jsonify({'error': 'Host name is required'}), 400 #temporary error code, idk what to do
+
+    player_mode = data.get('player_mode', '').strip()
+    if  player_mode not in ('1v1', '2v2', '4v4', '8v8', 't1_2v', 't1_4v', 't1_8v'):
+        return jsonify({'error': 'Player mode is required'}), 400
+
+    room = {
+        'id': next_room_id,
+        'title': data.get('title', 'New Room'),
+        'genre': data.get('genre', 'None'),
+        'description': data.get('description', ''),
+        'art_theme': data.get('art_theme', 'classic'),
+        'round_duration': data.get('round_duration', 300),
+        'host': host,
+        'player_mode': player_mode,
+        'players': [{'name': host, 'team':'blue'}],
+        'status': 'open'
+    }
+
+    rooms[next_room_id] = room #adding new room to the list of rooms
+    next_room_id += 1
+    return jsonify(room)
 
 if __name__ == '__main__':
     app.run(debug=True, port=5001) #run the web app
